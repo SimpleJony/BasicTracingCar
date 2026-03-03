@@ -11,7 +11,7 @@ float K_Speed = 500.0f;
 float lastError = 0.0f;
 
 // 传感器的权重
-const int weight[8] = {-6, -4, -2, -1, 1, 2, 4, 6};
+const int weight[8] = {-8, -4, -2, -1, 1, 2, 4, 8};
 
 int currentState = ROAD_NORMAL;
 int stateTimer = 0; // 10ms for a period
