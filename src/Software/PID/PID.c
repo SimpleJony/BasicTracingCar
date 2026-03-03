@@ -6,7 +6,7 @@ int baseSpeed = 6000; // 基础速度
 float Kp = 900.0f;
 //float Ki = 0.03f;
 float Kd = 5250.0f;
-float integral = 0.0f;
+//float integral = 0.0f;
 float K_Speed = 500.0f;
 float lastError = 0.0f;
 
