@@ -22,6 +22,7 @@ void Motor1_SetSpeed(int Speed1){
     if (Speed1 > 7200) Speed1 = 7200;
     if (Speed1 < -7200) Speed1 = -7200;
 
+    // 允许电机反转
     if (Speed1 > 0){
         GPIO_SetBits(GPIOA, GPIO_Pin_4);
         GPIO_ResetBits(GPIOA, GPIO_Pin_5);
@@ -39,6 +40,7 @@ void Motor2_SetSpeed(int Speed2){
     if (Speed2 > 7200) Speed2 = 7200;
     if (Speed2 < -7200) Speed2 = -7200;
 
+    // 允许电机反转
     if (Speed2 > 0){
         GPIO_SetBits(GPIOA, GPIO_Pin_6);
         GPIO_ResetBits(GPIOA, GPIO_Pin_7);

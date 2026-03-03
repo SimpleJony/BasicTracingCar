@@ -18,6 +18,7 @@ void TraceSensor_Init(){
     GPIO_Init(GPIOB,&GPIO_InitStruct);
 }
 
+// 串行模式下获取传感器数据的函数
 uint8_t TraceSensor_Read()
 {
     uint8_t data = 0;
