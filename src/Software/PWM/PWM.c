@@ -35,11 +35,11 @@ void PWM_Init(){
 }
 
 void PWM_SetCompare2(uint16_t Compare){
-    if (Compare > 7200) Compare = 7200;
+    if (Compare > 6500) Compare = 6500;
     TIM_SetCompare2(TIM2, Compare);
 }
 
 void PWM_SetCompare3(uint16_t Compare){
-    if (Compare > 7200) Compare = 7200;
+    if (Compare > 6500) Compare = 6500;
     TIM_SetCompare3(TIM2, Compare);
 }

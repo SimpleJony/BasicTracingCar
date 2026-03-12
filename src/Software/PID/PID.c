@@ -11,7 +11,7 @@ float K_Speed = 500.0f;
 float lastError = 0.0f;
 
 // 传感器的权重
-const int weight[8] = {-8, -4, -2, -1, 1, 2, 4, 8};
+const int weight[8] = {-6, -4, -2, -1, 1, 2, 4, 6};
 
 int currentState = ROAD_NORMAL; // 记录当前状态
 int stateTimer = 0; // 10ms for a period
@@ -119,10 +119,10 @@ void PID_ControlLoop(void){
     rightSpeed = currentBaseSpeed - (int)output;
 
     // 速度限制
-    if (leftSpeed < -7000) leftSpeed = -7000;
-    if (leftSpeed > 7000) leftSpeed = 7000;
-    if (rightSpeed < -7000) rightSpeed = -7000;
-    if (rightSpeed > 7000) rightSpeed = 7000;
+    if (leftSpeed < -6500) leftSpeed = -6500;
+    if (leftSpeed > 6500) leftSpeed = 6500;
+    if (rightSpeed < -6500) rightSpeed = -6500;
+    if (rightSpeed > 6500) rightSpeed = 6500;
 
     Motor1_SetSpeed(leftSpeed);
     Motor2_SetSpeed(rightSpeed);
