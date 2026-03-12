@@ -10,8 +10,21 @@ float Kd = 5250.0f;
 float K_Speed = 500.0f;
 float lastError = 0.0f;
 
-// 传感器的权重
-const int weight[8] = {-6, -4, -2, -1, 1, 2, 4, 6};
+#define WEIGHT_SWITCH_TICK 1250 // 切换权重的时间
+
+// 权重1
+static const int weightPhase1[8] = {-20, -4, -2, -1, 1, 2, 4, 6};
+// 权重2
+static const int weightPhase2[8] = {-6, -4, -2, -1, 1, 2, 4, 15};
+
+static uint32_t runTick = 0;
+
+static const int* PID_GetWeightByTime(){
+    if (runTick >= WEIGHT_SWITCH_TICK) {
+        return weightPhase2;
+    }
+    return weightPhase1;
+}
 
 int currentState = ROAD_NORMAL; // 记录当前状态
 int stateTimer = 0; // 10ms for a period
@@ -20,6 +33,7 @@ int stateTimer = 0; // 10ms for a period
 float PID_GetError(uint8_t sensorData){
     int sum = 0;
     int activeSensor = 0;
+    const int* weight = PID_GetWeightByTime();
 
     for (int i=0;i<8;i++){
         if (~sensorData & (1 << i)) { // 黑线是0 取反
@@ -55,6 +69,8 @@ int PID_GetFeat(uint8_t sensorData){
 
 // PID控制循环
 void PID_ControlLoop(void){      
+    runTick++; // 记录运行时间
+
     if (currentState != ROAD_NORMAL) {
         if (stateTimer > 0) {
             stateTimer--;
@@ -74,6 +90,7 @@ void PID_ControlLoop(void){
     else {
         if (roadFeat == ROAD_START){
             lapCount++;
+            runTick = 0; // 重置运行时间
             if (lapCount == 3){
                 Motor1_SetSpeed(0);
                 Motor2_SetSpeed(0);
